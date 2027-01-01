@@ -1,3 +1,4 @@
+
 name: Generate contribution snake
 
 on:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
+
     steps:
       - name: Generate snake SVG
         uses: Platane/snk/svg-only@v3
@@ -20,7 +22,7 @@ jobs:
             dist/github-contribution-grid-snake.svg
 
       - name: Publish snake to output branch
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
           build_dir: dist
